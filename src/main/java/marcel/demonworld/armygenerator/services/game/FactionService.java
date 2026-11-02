@@ -28,4 +28,9 @@ public class FactionService {
         return all.stream().filter(Objects::nonNull).map(mapper::factionToFactionDTO).collect(Collectors.toList());
     }
 
+
+    public String returnMostCommonUnitType(String faction, String subFaction) {
+        return repo.findMostCommonUnitType(faction, subFaction);
+    }
+
 }
