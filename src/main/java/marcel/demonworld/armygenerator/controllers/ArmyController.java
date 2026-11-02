@@ -8,6 +8,7 @@ import marcel.demonworld.armygenerator.services.game.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -73,9 +74,25 @@ public class ArmyController {
         return factionService.returnAll().stream().map(FactionDTO::getFactionName).collect(Collectors.toList());
     }
 
+    /**
+     * Returns the stored color for the faction.
+     *
+     * @return the stored color as a list of three values.
+     */
     @GetMapping("/factionColors")
     public List<FactionColorDTO> getAllFactionColors() {
         return factionColorService.returnAll();
     }
+
+    /**
+     * Returns the most common unit type for the passed faction and subfaction.
+     *
+     * @return A String that represents the unit type.
+     */
+    @GetMapping("/mostCommonUnitType")
+    public String getMostCommonUnitType(@RequestParam String faction, @RequestParam String subFaction) {
+        return factionService.returnMostCommonUnitType(faction, subFaction);
+    }
+
 
 }
