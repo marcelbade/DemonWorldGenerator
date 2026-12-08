@@ -39,7 +39,7 @@ public class UserPublicController {
 
     /**
      * Method logs in the user by authenticating the user's credentials (username and password).
-     * On a successful authentication, a HTTP response with
+     * On a successful authentication, an HTTP response with
      * the following data is sent:
      * A response body with a user data transfer object (dto), containing the user information:
      * - username
@@ -48,8 +48,8 @@ public class UserPublicController {
      * - is deleted flag
      * - a short-lived authentication token
      * - the user's email address
-     * - displayDeleteConfirmation flag: a flag for a user setting (display a confiramtion dialogue for deletions)
-     * - displayOverrideConfirmation flag: a flag for a user setting (display a confiramtion dialogue for updating)
+     * - displayDeleteConfirmation flag: a flag for a user setting (display a confirmation dialogue for deletions)
+     * - displayOverrideConfirmation flag: a flag for a user setting (display a confirmation dialogue for updating)
      * An HTTP header containing a long-lived refresh token in the form of a http-only, secure cookie (refreshToken_demonWorld)
      * <p>
      * If the authentication fails, an app exception is thrown and an HTTP status code is returned to the client.
@@ -71,7 +71,7 @@ public class UserPublicController {
                 refreshTokenService.createRefreshToken(credentialsDTO.getUserName()).getRefreshToken()
         );
 
-        // set the max agefor the cookie (in seconds) to the duration of the refresh token
+        // set the max age for the cookie (in seconds) to the duration of the refresh token
         cookie.setMaxAge(Math.toIntExact(refreshTokenDurationMs / 1000));
         cookie.setSecure(true);
         cookie.setHttpOnly(true);
@@ -82,7 +82,7 @@ public class UserPublicController {
 
     /**
      * Method registers a new user. The HTTP Request must contain a username, a password and email address. If the username
-     * is already present in the DB, an HTTP status (bad request) is returned. Otherwise the user is created and a response
+     * is already present in the DB, an HTTP status (bad request) is returned. Otherwise, the user is created and a response
      * containing an object of type userDTO is returned.
      *
      * @param newUser A JSON corresponding to a SignUpDTO object.
