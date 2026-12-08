@@ -1,7 +1,7 @@
 package marcel.demonworld.armygenerator.controllers;
 
 
-import marcel.demonworld.armygenerator.services.auth.UserService;
+import marcel.demonworld.armygenerator.services.auth.UserAuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class OwnerController {
 
     @Autowired
-    private UserService userService;
+    private UserAuthService userService;
 
     @PostMapping("/changeToAdmin")
     public ResponseEntity<String> changeToAdmin(@RequestParam String userName) {
