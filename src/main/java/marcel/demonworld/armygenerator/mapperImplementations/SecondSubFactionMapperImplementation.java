@@ -2,7 +2,7 @@ package marcel.demonworld.armygenerator.mapperImplementations;
 
 
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.SecondSubFactionDTO;
-import marcel.demonworld.armygenerator.entities.SecondSubFaction;
+import marcel.demonworld.armygenerator.entities.game.SecondSubFaction;
 import marcel.demonworld.armygenerator.mappingInterfaces.SecondSubFactionMapper;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;

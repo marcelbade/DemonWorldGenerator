@@ -1,15 +1,14 @@
-package marcel.demonworld.armygenerator.entities;
+package marcel.demonworld.armygenerator.entities.game;
 
 import jakarta.persistence.*;
 import lombok.*;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Getter
 @Setter
 @Entity
 @Builder
-@ToString
 @Table(name = "second_subfactions")
 public class SecondSubFaction {
 

@@ -1,16 +1,15 @@
-package marcel.demonworld.armygenerator.entities;
+package marcel.demonworld.armygenerator.entities.game;
 
 import jakarta.persistence.*;
 import lombok.*;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Setter
 @Getter
 @Builder
 @Entity
 @Table(name = "units")
-@ToString
 public class UnitCard {
 
     @Id

@@ -2,11 +2,11 @@ package marcel.demonworld.armygenerator.mapperImplementations;
 
 import marcel.demonworld.armygenerator.encoding.ArmyListEncoder;
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.ArmyListDTO;
-import marcel.demonworld.armygenerator.entities.ArmyList;
-import marcel.demonworld.armygenerator.entities.ArmyListAccess;
+import marcel.demonworld.armygenerator.entities.game.ArmyList;
+import marcel.demonworld.armygenerator.entities.game.ArmyListAccess;
 import marcel.demonworld.armygenerator.mappingInterfaces.ArmyListAccessMapper;
 import marcel.demonworld.armygenerator.mappingInterfaces.ArmyListMapper;
-import marcel.demonworld.armygenerator.services.auth.UserService;
+import marcel.demonworld.armygenerator.services.auth.UserAuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
@@ -26,7 +26,7 @@ public class ArmyListMapperImplementation implements ArmyListMapper {
     ArmyListAccessMapper armyListAccessMapper;
 
     @Autowired
-    UserService userService;
+    UserAuthService userService;
 
     @Autowired
     ArmyListEncoder armyListEncoder;

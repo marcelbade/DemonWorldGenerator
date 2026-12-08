@@ -1,7 +1,7 @@
 package marcel.demonworld.armygenerator.mapperImplementations;
 
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.AllianceAndAlternativesDTO;
-import marcel.demonworld.armygenerator.entities.AllianceAndAlternatives;
+import marcel.demonworld.armygenerator.entities.game.AllianceAndAlternatives;
 import marcel.demonworld.armygenerator.mappingInterfaces.AlliesAndAlternativesMapper;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;

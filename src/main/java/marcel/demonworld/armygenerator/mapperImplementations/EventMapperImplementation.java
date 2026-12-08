@@ -1,9 +1,9 @@
 package marcel.demonworld.armygenerator.mapperImplementations;
 
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.EventDTO;
-import marcel.demonworld.armygenerator.entities.Event;
+import marcel.demonworld.armygenerator.entities.game.Event;
 import marcel.demonworld.armygenerator.mappingInterfaces.EventMapper;
-import marcel.demonworld.armygenerator.services.auth.UserService;
+import marcel.demonworld.armygenerator.services.auth.UserAuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
@@ -16,7 +16,7 @@ import java.util.Date;
 public class EventMapperImplementation implements EventMapper {
 
     @Autowired
-    UserService userService;
+    UserAuthService userService;
 
     @Override
     public EventDTO entityToDto(Event event) {

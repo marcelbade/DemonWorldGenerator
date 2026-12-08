@@ -1,7 +1,7 @@
 package marcel.demonworld.armygenerator.mappingInterfaces;
 
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.AllianceAndAlternativesDTO;
-import marcel.demonworld.armygenerator.entities.AllianceAndAlternatives;
+import marcel.demonworld.armygenerator.entities.game.AllianceAndAlternatives;
 
 public interface AlliesAndAlternativesMapper {
 

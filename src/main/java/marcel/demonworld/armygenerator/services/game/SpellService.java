@@ -3,8 +3,8 @@ package marcel.demonworld.armygenerator.services.game;
 
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.SpellDTO;
 import marcel.demonworld.armygenerator.dto.game.WrapperDTOs.SpellFactionDTO;
-import marcel.demonworld.armygenerator.entities.Faction;
-import marcel.demonworld.armygenerator.entities.Spell;
+import marcel.demonworld.armygenerator.entities.game.Faction;
+import marcel.demonworld.armygenerator.entities.game.Spell;
 import marcel.demonworld.armygenerator.exceptions.AppException;
 import marcel.demonworld.armygenerator.mappingInterfaces.SpellMapper;
 import marcel.demonworld.armygenerator.repositories.game.FactionRepository;

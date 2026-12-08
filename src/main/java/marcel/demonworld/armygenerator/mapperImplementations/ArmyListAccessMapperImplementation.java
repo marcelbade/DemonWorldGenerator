@@ -2,7 +2,7 @@ package marcel.demonworld.armygenerator.mapperImplementations;
 
 
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.ArmyListAccessDTO;
-import marcel.demonworld.armygenerator.entities.ArmyListAccess;
+import marcel.demonworld.armygenerator.entities.game.ArmyListAccess;
 import marcel.demonworld.armygenerator.mappingInterfaces.ArmyListAccessMapper;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;

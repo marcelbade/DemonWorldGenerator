@@ -2,7 +2,7 @@ package marcel.demonworld.armygenerator.services.game;
 
 import lombok.AllArgsConstructor;
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.SecondSubFactionDTO;
-import marcel.demonworld.armygenerator.entities.SecondSubFaction;
+import marcel.demonworld.armygenerator.entities.game.SecondSubFaction;
 import marcel.demonworld.armygenerator.mappingInterfaces.SecondSubFactionMapper;
 import marcel.demonworld.armygenerator.repositories.game.SecondSubFactionRepository;
 import org.springframework.beans.factory.annotation.Autowired;

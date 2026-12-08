@@ -2,7 +2,7 @@ package marcel.demonworld.armygenerator.dto.game.EntityDTOs;
 
 import lombok.Builder;
 import lombok.Data;
-import marcel.demonworld.armygenerator.entities.ArmyList;
+import marcel.demonworld.armygenerator.entities.game.ArmyList;
 
 @Data
 @Builder

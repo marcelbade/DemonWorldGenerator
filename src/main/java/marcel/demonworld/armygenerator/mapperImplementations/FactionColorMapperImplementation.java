@@ -1,7 +1,7 @@
 package marcel.demonworld.armygenerator.mapperImplementations;
 
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.FactionColorDTO;
-import marcel.demonworld.armygenerator.entities.FactionColor;
+import marcel.demonworld.armygenerator.entities.game.FactionColor;
 import marcel.demonworld.armygenerator.mappingInterfaces.FactionColorMapper;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;

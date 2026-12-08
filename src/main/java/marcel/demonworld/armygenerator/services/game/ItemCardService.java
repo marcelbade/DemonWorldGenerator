@@ -3,7 +3,7 @@ package marcel.demonworld.armygenerator.services.game;
 import lombok.AllArgsConstructor;
 import marcel.demonworld.armygenerator.exceptions.AppException;
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.ItemCardDTO;
-import marcel.demonworld.armygenerator.entities.ItemCard;
+import marcel.demonworld.armygenerator.entities.game.ItemCard;
 import marcel.demonworld.armygenerator.mapperImplementations.ItemCardMapperImplementation;
 import marcel.demonworld.armygenerator.repositories.game.ItemCardRepository;
 import org.springframework.beans.factory.annotation.Autowired;

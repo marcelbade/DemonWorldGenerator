@@ -4,7 +4,7 @@ package marcel.demonworld.armygenerator.controllers;
 import marcel.demonworld.armygenerator.exceptions.AppException;
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.ItemCardDTO;
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.UnitCardDTO;
-import marcel.demonworld.armygenerator.services.auth.UserService;
+import marcel.demonworld.armygenerator.services.auth.UserAuthService;
 import marcel.demonworld.armygenerator.services.game.ItemCardService;
 import marcel.demonworld.armygenerator.services.game.UnitCardService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
 
     @Autowired
-    private UserService userService;
+    private UserAuthService userService;
 
     @Autowired
     private UnitCardService unitCardService;

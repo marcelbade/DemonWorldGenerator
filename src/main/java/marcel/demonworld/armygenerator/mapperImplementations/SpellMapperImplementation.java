@@ -1,7 +1,7 @@
 package marcel.demonworld.armygenerator.mapperImplementations;
 
 import marcel.demonworld.armygenerator.dto.game.EntityDTOs.SpellDTO;
-import marcel.demonworld.armygenerator.entities.Spell;
+import marcel.demonworld.armygenerator.entities.game.Spell;
 import marcel.demonworld.armygenerator.mappingInterfaces.SpellMapper;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
