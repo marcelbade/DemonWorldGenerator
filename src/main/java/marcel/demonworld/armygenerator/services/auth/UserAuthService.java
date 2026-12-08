@@ -2,11 +2,11 @@ package marcel.demonworld.armygenerator.services.auth;
 
 
 import lombok.RequiredArgsConstructor;
-import marcel.demonworld.armygenerator.exceptions.AppException;
 import marcel.demonworld.armygenerator.dto.auth.CredentialsDTO;
 import marcel.demonworld.armygenerator.dto.auth.SignUpDTO;
 import marcel.demonworld.armygenerator.dto.auth.UserDTO;
-import marcel.demonworld.armygenerator.entities.User;
+import marcel.demonworld.armygenerator.entities.auth.User;
+import marcel.demonworld.armygenerator.exceptions.AppException;
 import marcel.demonworld.armygenerator.mapperImplementations.UserMapper;
 import marcel.demonworld.armygenerator.repositories.auth.UserRepository;
 import org.springframework.http.HttpStatus;
@@ -17,10 +17,12 @@ import java.nio.CharBuffer;
 import java.util.List;
 import java.util.Optional;
 
-
+/**
+ * Service contains methods for the user authentication.
+ */
 @RequiredArgsConstructor
 @Service
-public class UserService {
+public class UserAuthService {
 
     private final UserRepository repo;
     private final PasswordEncoder passwordEncoder;
@@ -28,7 +30,11 @@ public class UserService {
 
 
     /**
-     * Method attempts to find user in the DB and checks the supplied pw.
+     * Method attempts to log in a user. Method attempts to find user in the DB and checks the supplied pw.
+     * If the user is not found or the password is incorrect, then the corresponding exception is
+     * returned via the ExceptionHandler.
+     * If the user is found and the supplied password is correct, then the corresponding UserDTO
+     * is returned.
      *
      * @param credentialsDTO login Data supplied by user.
      * @return a user DTO if the user is found and pw is correct.
@@ -70,11 +76,20 @@ public class UserService {
     }
 
 
+    /**
+     * Method attempts to update a user's password.
+     * If the user is not found or the new password is identical to the old one, then the corresponding exception is
+     * returned via the ExceptionHandler.
+     * If the user is found and the supplied password is correct then the password is updated.
+     * is returned.
+     *
+     * @param credentials a dto representing the user's credentials (username + password).
+     */
     public void updatePassword(CredentialsDTO credentials) {
 
         Optional<User> optionalUser = repo.findByUserName(credentials.getUserName());
-        if (!optionalUser.isPresent()) {
-            throw new AppException("Login already exists", HttpStatus.BAD_REQUEST);
+        if (optionalUser.isPresent()) {
+            throw new AppException("User does not exist!", HttpStatus.BAD_REQUEST);
         }
 
         String encodedPW = passwordEncoder.encode(CharBuffer.wrap(credentials.getPassword()));
@@ -87,7 +102,13 @@ public class UserService {
         repo.save(optionalUser.get());
     }
 
-
+    /**
+     * Method attempts to delete a user.
+     * If the user is not found then the corresponding exception is returned via the ExceptionHandler.
+     * If the user is found they are deleted by setting the isDeleted flag in the DB to true.
+     *
+     * @param userName a String representing the username.
+     */
     public void deleteUser(String userName) {
 
         User user = repo
@@ -98,8 +119,13 @@ public class UserService {
         repo.save(user);
     }
 
-
-    // turn another user to admin
+    /**
+     * Method attempts to give a user the admin role.
+     * If the user is not found then the corresponding exception is returned via the ExceptionHandler.
+     * If the user is found the isAdmin flag in the DB to true.
+     *
+     * @param userName a String representing the username.
+     */
     public void upgradeUserToAdmin(String userName) {
         User user = repo
                 .findByUserName(userName)
@@ -110,7 +136,13 @@ public class UserService {
     }
 
 
-    // turn another admin to user
+    /**
+     * Method attempts to revoke a user's admin role.
+     * If the user is not found then the corresponding exception is returned via the ExceptionHandler.
+     * If the user is found the isAdmin flag in the DB to false.
+     *
+     * @param userName a String representing the username.
+     */
     public void downgradeAdminToUser(String userName) {
         User user = repo
                 .findByUserName(userName)
@@ -120,24 +152,45 @@ public class UserService {
         repo.save(user);
     }
 
-
-    public UserDTO findByUsername(String username) {
+    /**
+     * Method attempts to find a user by his username.
+     * If the user is not found then the corresponding exception is returned via the ExceptionHandler.
+     * If the user is found, a UserDTO with their information is returned.
+     *
+     * @param userName a String representing the username.
+     * @return UserDTO obejct with the user's information.
+     */
+    public UserDTO findByUsername(String userName) {
         User user = repo
-                .findByUserName(username)
+                .findByUserName(userName)
                 .orElseThrow(() -> new AppException("Unknown user", HttpStatus.NOT_FOUND));
 
         return userMapper.entityToDTO(user);
     }
 
-    public User findEntityByUsername(String username) {
+    /**
+     * Method attempts to find a user by his username.
+     * If the user is not found then the corresponding exception is returned via the ExceptionHandler.
+     * If the user is found, a User entity with their information is returned.
+     *
+     * @param userName a String representing the username.
+     * @return User entity obejct with the user's information.
+     */
+    public User findEntityByUsername(String userName) {
 
         return repo
-                .findByUserName(username)
+                .findByUserName(userName)
                 .orElseThrow(() -> new AppException("Unknown user", HttpStatus.NOT_FOUND));
     }
 
 
-    // turn another user to admin
+    /**
+     * Method attempts to give a user the owner role.
+     * If the user is not found then the corresponding exception is returned via the ExceptionHandler.
+     * If the user is found the isOwner flag in the DB to true.
+     *
+     * @param userName a String representing the username.
+     */
     public void upgradeUserToOwner(String userName) {
         User user = repo
                 .findByUserName(userName)
@@ -149,21 +202,14 @@ public class UserService {
         repo.save(user);
     }
 
-
+    /**
+     * Method returns a list of all usernames in the DB.
+     *
+     * @return List<String> containing all usernames.
+     */
     public List<String> findAllUsers() {
         return repo.findAllUserNames(); //
     }
 
-    public void setDisplayDeleteConfirmation(Boolean displayDeleteDialog, String userName) {
-        repo.setDisplayDeleteConfirmation(displayDeleteDialog, userName);
 
-    }
-
-    public void setDisplayOverrideConfirmation(Boolean displayOverrideDialog, String userName) {
-
-        System.out.println("displayOverrideDialog > " + displayOverrideDialog);
-        System.out.println("Id > " + userName);
-
-        repo.setDisplayOverrideConfirmation(displayOverrideDialog, userName);
-    }
 }

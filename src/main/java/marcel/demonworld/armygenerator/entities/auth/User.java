@@ -1,14 +1,16 @@
-package marcel.demonworld.armygenerator.entities;
+package marcel.demonworld.armygenerator.entities.auth;
 
 
 import jakarta.persistence.*;
 import lombok.*;
+import marcel.demonworld.armygenerator.entities.game.Event;
+import marcel.demonworld.armygenerator.entities.game.ArmyList;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Getter
 @Setter
 @Entity
@@ -54,6 +56,10 @@ public class User {
     @JoinColumn(name = "id")
     private List<Event> events = new ArrayList<>();
 
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "id")
+    private RefreshToken refreshToken;
+
     // helper functions - ArmyLists
 
     public void addArmyList(ArmyList list) {
@@ -76,8 +82,8 @@ public class User {
 
     // helper functions - Events
 
-    public void addEvent(Event event) {
-        this.events.add(event);
+    public void addEvent(Event event){
+            this.events.add(event);
     }
 
     public void addAllEvent(List<Event> events) {
