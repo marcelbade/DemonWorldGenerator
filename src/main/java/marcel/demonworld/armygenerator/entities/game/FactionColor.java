@@ -1,4 +1,4 @@
-package marcel.demonworld.armygenerator.entities;
+package marcel.demonworld.armygenerator.entities.game;
 
 
 import jakarta.persistence.*;
@@ -7,8 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Setter
 @Getter
 @Entity

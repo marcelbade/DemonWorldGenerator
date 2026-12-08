@@ -1,13 +1,14 @@
-package marcel.demonworld.armygenerator.entities;
+package marcel.demonworld.armygenerator.entities.game;
 
 
 import jakarta.persistence.*;
 import lombok.*;
+import marcel.demonworld.armygenerator.entities.auth.User;
 
 import java.sql.Date;
 
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Setter
 @Getter
 @Builder
